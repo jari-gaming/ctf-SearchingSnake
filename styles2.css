@@ -1,0 +1,166 @@
+:root {
+            --terminal-green: #00ff41;
+            --terminal-dark: #0d0d0d;
+            --terminal-gray: #a3a3a3;
+            --alert-red: #ff003c;
+        }
+
+        body {
+            background-color: var(--terminal-dark);
+            color: var(--terminal-green);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px 40px;
+        }
+
+        header {
+            border-bottom: 2px solid var(--terminal-green);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 5px var(--terminal-green);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .status {
+            color: var(--alert-red);
+            font-weight: bold;
+            animation: blinker 1.5s linear infinite;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        .briefing {
+            background-color: #1a1a1a;
+            border: 1px solid var(--terminal-green);
+            padding: 20px;
+            margin-bottom: 30px;
+            color: var(--terminal-gray);
+        }
+
+        .highlight {
+            color: var(--terminal-green);
+            font-weight: bold;
+        }
+
+        /* Container Area Puzzle & Timer */
+        .mission-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        #timer {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--alert-red);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px var(--alert-red);
+        }
+
+        /* Tombol Start Baru */
+        #start-btn {
+            background-color: var(--alert-red);
+            color: #fff;
+            border: 2px solid var(--alert-red);
+            padding: 10px 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--alert-red);
+        }
+
+        #start-btn:hover {
+            background-color: transparent;
+            color: var(--alert-red);
+        }
+
+        #puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 5px;
+            background-color: #333;
+            padding: 5px;
+            border: 2px solid var(--terminal-green);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Class untuk mengunci puzzle sebelum dimulai */
+        .locked {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .tile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--terminal-green);
+            color: var(--terminal-dark);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+
+        .tile.empty {
+            background-color: transparent;
+            cursor: default;
+        }
+
+        /* Form Verifikasi Flag */
+        .verification-zone {
+            border-top: 2px dashed var(--terminal-green);
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            background-color: #000;
+            border: 1px solid var(--terminal-green);
+            color: var(--terminal-green);
+            padding: 15px;
+            width: 60%;
+            font-size: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        button.btn-verify {
+            background-color: transparent;
+            color: var(--terminal-green);
+            border: 2px solid var(--terminal-green);
+            padding: 10px 30px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        button.btn-verify:hover {
+            background-color: var(--terminal-green);
+            color: var(--terminal-dark);
+        }
+
+        #sys-message {
+            margin-top: 15px;
+            font-weight: bold;
+        }

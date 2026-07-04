@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASE 2: COVERT COMMUNICATION - Operation Searching Snake</title>
+    <style>
+        :root {
+            --terminal-green: #00ff41;
+            --terminal-dark: #0d0d0d;
+            --terminal-gray: #a3a3a3;
+            --alert-red: #ff003c;
+            --mail-bg: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--terminal-dark);
+            color: var(--terminal-green);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px 40px;
+        }
+
+        header {
+            border-bottom: 2px solid var(--terminal-green);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 5px var(--terminal-green);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .briefing {
+            background-color: var(--mail-bg);
+            border: 1px solid var(--terminal-green);
+            padding: 20px;
+            margin-bottom: 30px;
+            color: var(--terminal-gray);
+        }
+
+        .highlight { color: var(--terminal-green); font-weight: bold; }
+        .cipher-box {
+            background-color: #000;
+            border: 1px dashed var(--terminal-gray);
+            padding: 10px;
+            margin: 10px 0;
+            color: var(--alert-red);
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        /* Webmail Portal Area */
+        #webmail-portal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid var(--terminal-green);
+            padding: 30px;
+            background-color: #050505;
+            margin-bottom: 40px;
+        }
+
+        #webmail-portal h2 { margin-top: 0; }
+
+        input[type="text"], input[type="password"] {
+            background-color: #000;
+            border: 1px solid var(--terminal-green);
+            color: var(--terminal-green);
+            padding: 10px;
+            width: 300px;
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        button {
+            background-color: transparent;
+            color: var(--terminal-green);
+            border: 2px solid var(--terminal-green);
+            padding: 10px 30px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--terminal-green);
+            color: var(--terminal-dark);
+        }
+
+        /* Draft Inbox (Hidden by default) */
+        #draft-inbox {
+            display: none;
+            border: 2px solid var(--terminal-green);
+            padding: 30px;
+            background-color: #050505;
+            margin-bottom: 40px;
+        }
+
+        .email-item {
+            border: 1px solid var(--terminal-gray);
+            padding: 15px;
+            background-color: #111;
+        }
+        
+        .email-header { border-bottom: 1px dashed var(--terminal-gray); padding-bottom: 10px; margin-bottom: 10px; }
+        
+        .attachment {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid var(--terminal-green);
+            background-color: #002200;
+            color: var(--terminal-green);
+            cursor: pointer;
+        }
+
+        /* Form Verifikasi Flag */
+        .verification-zone {
+            border-top: 2px dashed var(--terminal-green);
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        #sys-message { margin-top: 15px; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>OPERATIONAL AREA: FASE 2 - COVERT COMMUNICATION</h1>
+        <p>LOGGED IN AS: CENTRAL FORENSIC INVESTIGATOR</p>
+    </header>
+
+    <main>
+        <div class="briefing">
+            <h3>[ TAKTIS BRIEFING: KONEKSI KLANDESTIN ]</h3>
+            <p>Dari hasil analisis Fase 1, Anda telah menemukan portal komunikasi *Webmail* rahasia milik LEVANT. Sistem interseptor kami berhasil menyadap paket data yang berisi kredensial login, namun data tersebut dienkripsi menggunakan algoritma standar.</p>
+            <p><strong>MISI ANDA:</strong> Dekripsi kredensial di bawah ini, lalu masuk ke dalam portal Webmail LEVANT. Periksa folder "Drafts" untuk menemukan transmisi One-Way Voice Link (OWVL). Analisis berkas audio tersebut menggunakan alat forensik untuk menemukan kunci dekripsi (Flag) tahap selanjutnya.</p>
+            
+            <div class="cipher-box">
+                [INTERCEPTED_ID]: YWdlbnRfc25ha2VAbGV2YW50LmNvbQ== <br>
+                [INTERCEPTED_KEY]: T3BlcmF0aW9uX09XVkxfMjAyNg==
+            </div>
+        </div>
+
+        <div id="webmail-portal">
+            <h2>LEVANT SECURE WEBMAIL</h2>
+            <input type="text" id="login-email" placeholder="EMAIL ADDRESS" autocomplete="off">
+            <input type="password" id="login-pass" placeholder="PASSWORD" autocomplete="off">
+            <button onclick="attemptLogin()">SECURE LOGIN</button>
+            <div id="login-msg" style="margin-top:10px; color:var(--alert-red); font-weight:bold;"></div>
+        </div>
+
+        <div id="draft-inbox">
+            <h2>[ MAILBOX: DRAFTS (1) ]</h2>
+            <div class="email-item">
+                <div class="email-header">
+                    <strong>To:</strong> [REDACTED]<br>
+                    <strong>Subject:</strong> URGENT - OWVL TRANSMISSION #73<br>
+                    <strong>Date:</strong> 13 November 202X - 22:14 WITA
+                </div>
+                <div class="email-body">
+                    <p>Koordinat target telah diamankan. Transmisi OWVL terlampir berisi kunci akses untuk membuka <em>data bank</em> pada flashdisk agen.</p>
+                    <p>Segera lakukan ekstraksi frekuensi audio untuk mendapatkan kode verifikasi.</p>
+                    <div class="attachment" onclick="downloadOWVL()">
+                        [ ⬇ UNDUH LAMPIRAN: OWVL_Transmission_73.wav ]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="verification-zone">
+            <h3>[ PROTOKOL DEKRIPSI SISTEM FASE 3 ]</h3>
+            <p>Masukkan kode rahasia hasil analisis spektrum audio OWVL untuk membuka gerbang Fase 3.</p>
+            <input type="text" id="flag-input" placeholder="INPUT AUDIO FLAG HERE..." autocomplete="off">
+            <br>
+            <button onclick="verifyFlag()">VERIFIKASI KODE AUDIO</button>
+            <div id="sys-message"></div>
+        </div>
+    </main>
+
+    <script>
+        // --- 1. PENGAMANAN HALAMAN (CEK FASE 1) ---
+        window.onload = function() {
+            // Cek apakah investigator sudah melewati fase 1
+            if(localStorage.getItem('fase1_cleared') !== 'true') {
+                alert("AKSES DITOLAK: Selesaikan Fase 1 terlebih dahulu.");
+                window.location.href = "index.html";
+            }
+        };
+
+        // --- 2. LOGIKA LOGIN WEBMAIL ---
+        function attemptLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+            const msg = document.getElementById('login-msg');
+            
+            // Kredensial yang benar setelah dekripsi Base64
+            const validEmail = "agent_snake@levant.com";
+            const validPass = "Operation_OWVL_2026";
+
+            if(email === validEmail && pass === validPass) {
+                // Sembunyikan portal login, tampilkan kotak draf
+                document.getElementById('webmail-portal').style.display = 'none';
+                document.getElementById('draft-inbox').style.display = 'block';
+                msg.textContent = "";
+            } else {
+                msg.textContent = "AUTHENTICATION FAILED. INCORRECT CREDENTIALS.";
+            }
+        }
+
+        // --- 3. LOGIKA UNDUH AUDIO OWVL ---
+        function downloadOWVL() {
+            // PASTIKAN KAMU MENYIAPKAN FILE AUDIO DAN MELETAKKANNYA DI FOLDER YANG SAMA
+            const link = document.createElement('a');
+            link.href = 'OWVL_Transmission_73.wav'; // Nama file audio buatanmu
+            link.download = 'OWVL_Transmission_73.wav';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- 4. LOGIKA VERIFIKASI FLAG MENUJU FASE 3 ---
+        function verifyFlag() {
+            const input = document.getElementById('flag-input').value.trim();
+            const sysMessage = document.getElementById('sys-message');
+            
+            // CONTOH FLAG (Ganti dengan kata sandi yang kamu sembunyikan di spektrum audio)
+            const CORRECT_FLAG = "STRIKE_COORDINATE_99X"; 
+            
+            if (input === CORRECT_FLAG) {
+                sysMessage.style.color = "var(--terminal-green)";
+                sysMessage.innerHTML = "KODE AUDIO VALID. AKSES FASE 3 DIBUKA...<br>Mengalihkan halaman dalam 3 detik.";
+                
+                // Simpan status keberhasilan untuk membuka fase 3
+                localStorage.setItem('fase2_cleared', 'true');
+                
+                setTimeout(() => {
+                    window.location.href = "fase3.html"; // Redirect ke Fase 3
+                }, 3000);
+            } else {
+                sysMessage.style.color = "var(--alert-red)";
+                sysMessage.textContent = "AKSES DITOLAK: KODE AUDIO TIDAK VALID.";
+            }
+        }
+    </script>
+</body>
+</html>

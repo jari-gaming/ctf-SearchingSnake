@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASE 3: FINAL EXTRACTION - Operation Searching Snake</title>
+    <link rel="stylesheet" href="styles4.css">
+</head>
+<body>
+
+    <header>
+        <h1>[ CRITICAL ALERT ] FASE 3: THE FINAL EXTRACTION</h1>
+        <p style="color: var(--alert-red); font-weight: bold;">LOGGED IN AS: CENTRAL FORENSIC INVESTIGATOR</p>
+    </header>
+
+    <main id="main-content">
+        <div class="briefing-box">
+            <h3>[ TAKTIS BRIEFING: DEKRIPSI PAYLOAD TERAKHIR ]</h3>
+            <p>Anda telah berhasil mencapai lapisan terdalam dari operasi klandestin ini. Intelijen PERSIA mendeteksi bahwa dokumen titik pusat koordinat serangan rudal LEVANT berikutnya tersimpan di dalam sebuah arsip ZIP terproteksi tingkat tinggi pada EB01.</p>
+            <p>Departemen Kriptografi PERSIA tidak memiliki waktu untuk melakukan peretasan membabi buta. Anda harus mempersempit ruang pencarian (keyspace) menggunakan teknik <span class="highlight">Mask Attack / Brute-Force Kustom</span>.</p>
+        </div>
+
+        <div class="intel-data">
+            <h3 style="color: var(--terminal-green);">[ INTERCEPTED LEVANT PASSWORD POLICY ]</h3>
+            <ul>
+                <li><strong>Direktori Petunjuk VM:</strong> Periksa secara mendalam direktori <code>C:\Users\Staf_Majelis\AppData\Local\Temp\</code> pada EB-01. Temukan file log tersembunyi yang memuat clue kata sandi.</li>
+                <li><strong>Struktur Sandi LEVANT:</strong> Protokol keamanan mereka selalu menggunakan format: <br><br>
+                <div style="text-align: center;"><code>KNIGHT = N, KING = K, ROOK = R</code></div><br>
+                <em>(Contoh Format Asumsi: KNIGHT POSITION = Nc5)</em></li>
+            </ul>
+            <p style="margin-top: 20px; color: var(--terminal-gray);">
+                <em>Instruksi Eksekusi: buat kode python untuk mendapatkan password untuk menembus arsip tersebut.</em>
+            </p>
+        </div>
+
+        <div class="verification-zone">
+            <h3>[ TERMINAL PENCEGAHAN SERANGAN ]</h3>
+            <p>Masukkan Kode FLAG terakhir untuk menyelesaikan operasi searching snake.</p>
+            <input type="text" id="final-flag-input" placeholder="INPUT FINAL TARGET COORDINATE/NAME..." autocomplete="off"><br>
+            <button onclick="verifyFinalFlag()">LAST FLAG</button>
+            <div id="sys-message"></div>
+        </div>
+    </main>
+
+    <div id="victory-screen">
+        <h1>OPERATION SEARCHING SNAKE: SUCCESS</h1>
+        <p><strong>[ STATUS: THREAT NEUTRALIZED ]</strong></p>
+        <p>Selamat. Koordinat target telah diserahkan kepada Pasukan Anti-Udara PERSIA. Serangan rudal LEVANT berhasil digagalkan, dan ratusan nyawa pejabat krusial berhasil diselamatkan.</p>
+        <p><em>Simulasi Digital Forensik Selesai. Silakan susun Laporan Akhir (Examination Report) Anda sesuai dengan rantai komando (Chain of Custody).</em></p>
+    </div>
+    <script src="main.js"></script>
+    <script src="fase3.js"></script>
+</body>
+</html>

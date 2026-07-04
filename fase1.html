@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASE 1: SIGNAL INTERCEPTION - Operation Searching Snake</title>
+    <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+
+    <header>
+        <h1>OPERATIONAL AREA: FASE 1 - SIGNAL INTERCEPTION</h1>
+        <p>LOGGED IN AS: CENTRAL FORENSIC INVESTIGATOR</p>
+        <p class="status">WARNING: TIME-SENSITIVE DATA CORRUPTION IN PROGRESS</p>
+    </header>
+
+    <main>
+        <div class="briefing">
+            <h3>[ TAKTIS BRIEFING: REKONSTRUKSI BLOK MEMORI ]</h3>
+            <p>Sistem interseptor PERSIA berhasil mengisolasi satu blok <em>data stream</em> dari memori laptop tersangka sebelum skrip penghancur otomatis selesai dieksekusi. Algoritma enkripsi agen LEVANT akan mengacak ulang struktur data setiap <span class="highlight">60 detik</span>.</p>
+            <p><strong>MISI ANDA:</strong> Tekan tombol MULAI INTERSEPSI, lalu susun kembali blok memori (1 hingga 8) secara berurutan. Jika berhasil sebelum waktu habis, sistem akan menstabilkan sinyal dan mengunduh berkas rahasia secara otomatis. Temukan pesan rahasia untuk menyelesaikan fase 1.</p>
+        </div>
+
+        <div class="mission-area">
+            <div id="timer">01:00</div>
+            <button id="start-btn" onclick="startGame()">[ MULAI INTERSEPSI ]</button>
+            <div id="puzzle-board" class="locked"></div>
+        </div>
+
+        <div class="verification-zone">
+            <h3>[ PROTOKOL DEKRIPSI SISTEM ]</h3>
+            <p>Masukkan kode FLAG_1 untuk membuka gerbang Fase 2.</p>
+            <input type="text" id="flag-input" placeholder="INPUT FLAG ENCRYPTION KEY HERE..." autocomplete="off">
+            <br>
+            <button class="btn-verify" onclick="verifyFlag()">VERIFIKASI KODE</button>
+            <div id="sys-message"></div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+    <script src="fase1.js"></script>
+</body>
+</html>

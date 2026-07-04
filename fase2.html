@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASE 2: KLANDESTIN WEBMAIL - Operation Searching Snake</title>
+    <link rel="stylesheet" href="styles3.css">
+    <!-- <style>
+        SEMANGAT kERJAKANNYA
+    </style> -->
+</head>
+<body>
+
+    <header>
+        <h1>OPERATIONAL AREA: FASE 2 - WEBMAIL INTERCEPT</h1>
+        <p>LOGGED IN AS: CENTRAL FORENSIC INVESTIGATOR</p>
+    </header>
+
+    <main>
+        <div id="briefing-section">
+            <h3>[ RAW INTERCEPT DATA ]</h3>
+            <p>tim investigator berhasil mendapatkan kredensial login tempat mereka bertukar informasi 1 arah. misi anda adalah memngungkap isi percakapan tersebut.</p>
+            
+            <div class="cipher-box">
+                <strong>[ENCRYPTED_ID]:</strong> YWCdlbi5zbmOFrZTI2NXDFAZ21EhaWwuY29t<br><br>
+                <strong>[ENCRYPTED_KEY]:</strong> T3BlcSmF0aW9PuU25ha2UyYMDI2IQ==
+            </div>
+            <p class="status">sudo character rm cipher-array</p>
+            <div class="cipher-box">
+                <strong>[INDEX_ID]:</strong> ["C","O","X","E"]<br><br>
+                <strong>[INDEX_KEY]:</strong> ["S","P","Y"]
+            </div>
+            <p><em>Petunjuk: Gunakan metode dekripsi decoding standar (Base64) untuk mengonversi nilai di atas menjadi kredensial asli.</em></p>
+        </div>
+
+        <div id="login-section">
+            <h3>SECURE WEBMAIL PORTAL</h3>
+            <p>Masukkan kredensial yang telah didekripsi.</p>
+            <input type="text" id="email-input" placeholder="EMAIL ADDRESS" autocomplete="off"><br>
+            <input type="password" id="pass-input" placeholder="PASSWORD" autocomplete="off"><br>
+            <button onclick="attemptLogin()">LOGIN SYSTEM</button>
+            <div id="login-msg"></div>
+        </div>
+
+        <div id="webmail-dashboard">
+            <h2>[ FOLDER: DRAFTS (1) ]</h2>
+            <div class="email-header">
+                <strong>To:</strong> handler_alpha@levant.net<br>
+                <strong>From:</strong> agen.snake@levant.net<br>
+                <strong>Subject:</strong> URGENT: OWVL TRANSMIT & VAULT KEY
+            </div>
+            <div class="email-body">
+                ERROR NOT FOUND
+            </div>
+            
+            <div class="owvl-box">
+                [OWVL VAULT KEY]: Version not found. Please check the email standard now.
+            </div>
+
+            <div class="verification-zone">
+                <h3>[ PROTOKOL DEKRIPSI FASE 3 ]</h3>
+                <p>Gunakan kunci OWVL di atas untuk membuka file arsip terproteksi di dalam Virtual Machine (EB-01).<br>Masukkan <strong>KODE FLAG_2</strong> yang Anda temukan untuk melaju ke Fase 3.</p>
+                <input type="text" id="fase2-flag-input" placeholder="INPUT VM TARGET FLAG HERE..." autocomplete="off"><br>
+                <button onclick="verifyFase2Flag()">VERIFIKASI FLAG VM</button>
+                <div id="fase2-sys-message"></div>
+            </div>
+
+        </div>
+    </main>
+    <script src="main.js"></script>
+    <script src="fase2.js"></script>
+</body>
+</html>
